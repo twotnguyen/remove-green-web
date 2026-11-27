@@ -26,7 +26,7 @@ Pages được cấu hình từ nhánh `main`, thư mục gốc. Mỗi lần pus
 - `index.html`, `styles.css` — giao diện responsive.
 
 ## Cách dùng
-Chọn hoặc kéo thả ảnh vào ô upload. Ảnh kết quả đặt tên `<tên gốc>-transparent.png`; nút "Tải tất cả" tạo `transparent-frames.zip` với mỗi file được thêm tiền tố `01-`, `02-`... để trùng tên cũng không ghi đè.
+Chọn ảnh hoặc kéo thả vào bất kỳ đâu trên trang. Ảnh kết quả đặt tên `<tên gốc>-transparent.png`; nút "Tải tất cả" tạo `transparent-frames.zip` với mỗi file được thêm tiền tố `01-`, `02-`... để trùng tên cũng không ghi đè.
 
 ## Giới hạn
 

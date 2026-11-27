@@ -63,7 +63,7 @@ h2 { margin: 0 0 14px; font-size: 18px; }
   transition: border-color .15s, background .15s;
 }
 
-.drop:hover, .drop.dragover { border-color: var(--accent); background: #2563eb10; }
+.drop:hover, .drop.dragover, body.dragging .drop { border-color: var(--accent); background: #2563eb10; }
 .drop-icon { font-size: 30px; line-height: 1; color: var(--accent); }
 .drop small { color: var(--muted); }
 #files { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -142,4 +142,14 @@ button:focus-visible, .drop:focus-within { outline: 3px solid var(--accent); out
 
 @media (prefers-reduced-motion: reduce) {
   .drop, button { transition: none; }
+}
+
+body.dragging::after {
+  content: '';
+  position: fixed;
+  inset: 8px;
+  z-index: 10;
+  border: 2px dashed var(--accent);
+  border-radius: 14px;
+  pointer-events: none;
 }

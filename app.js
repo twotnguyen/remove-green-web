@@ -225,19 +225,35 @@ async function handleFiles(fileList) {
 
 els.files.addEventListener('change', (event) => handleFiles(event.target.files));
 
-for (const type of ['dragenter', 'dragover']) {
-  els.drop.addEventListener(type, (event) => {
-    event.preventDefault();
-    els.drop.classList.add('dragover');
-  });
-}
-for (const type of ['dragleave', 'drop']) {
-  els.drop.addEventListener(type, (event) => {
-    event.preventDefault();
-    els.drop.classList.remove('dragover');
-  });
-}
-els.drop.addEventListener('drop', (event) => handleFiles(event.dataTransfer.files));
+let dragDepth = 0;
+const hasFiles = (event) => event.dataTransfer && [...event.dataTransfer.types].includes('Files');
+
+document.addEventListener('dragenter', (event) => {
+  if (!hasFiles(event)) return;
+  event.preventDefault();
+  dragDepth++;
+  document.body.classList.add('dragging');
+});
+
+document.addEventListener('dragover', (event) => {
+  if (!hasFiles(event)) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'copy';
+});
+
+document.addEventListener('dragleave', (event) => {
+  if (!hasFiles(event)) return;
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (!dragDepth) document.body.classList.remove('dragging');
+});
+
+document.addEventListener('drop', (event) => {
+  if (!hasFiles(event)) return;
+  event.preventDefault();
+  dragDepth = 0;
+  document.body.classList.remove('dragging');
+  if (event.dataTransfer.files.length) handleFiles(event.dataTransfer.files);
+});
 
 els.downloadAll.addEventListener('click', async () => {
   const files = await Promise.all(outputs.map(async (item, index) => ({
