@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xoá nền xanh ảnh frame</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="green.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Xoá nền xanh ảnh frame</h1>
+      <p>Chọn nhiều ảnh PNG cùng lúc. Việc xử lý chạy ngay trong trình duyệt, ảnh không được tải lên server.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="upload-heading">
+      <h2 id="upload-heading">1. Chọn ảnh</h2>
+      <label class="drop" for="files">
+        <span class="drop-icon" aria-hidden="true">＋</span>
+        <span>Chọn hoặc kéo thả ảnh vào đây</span>
+        <small>Chấp nhận nhiều PNG / ảnh cùng lúc</small>
+      </label>
+      <input id="files" type="file" accept="image/*" multiple>
+      <p id="status" role="status" aria-live="polite">Chưa có ảnh nào.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="result-heading">
+      <div class="result-head">
+        <h2 id="result-heading">2. Kết quả</h2>
+        <button id="download-all" type="button" disabled>Tải tất cả (.zip)</button>
+      </div>
+      <p id="skipped" class="skipped" hidden></p>
+      <div id="results" class="grid"></div>
+    </section>
+  </main>
+</body>
+</html>
