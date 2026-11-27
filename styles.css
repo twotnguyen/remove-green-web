@@ -122,3 +122,24 @@ button:focus-visible, .drop:focus-within { outline: 3px solid var(--accent); out
   font-weight: 600;
 }
 .card a:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 600px) {
+  body { padding: 16px 12px calc(32px + env(safe-area-inset-bottom)); }
+  header p { margin-bottom: 16px; }
+  .panel { padding: 14px; border-radius: 14px; }
+  h2 { font-size: 17px; margin-bottom: 12px; }
+  .drop { padding: 20px 12px; }
+  .drop-icon { font-size: 26px; }
+  .result-head { display: block; }
+  .result-head h2 { margin-bottom: 10px; }
+  #download-all { width: 100%; }
+  .grid { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  .card { padding: 8px; gap: 6px; }
+  .preview { aspect-ratio: auto; height: min(46vh, 360px); }
+  .card .meta { font-size: 12px; }
+  .card a { padding: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop, button { transition: none; }
+}
